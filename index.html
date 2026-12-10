@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Redirecting…</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+
+<!-- CSS-only fallback: shows the correct link even if JS never runs -->
+<style>
+  #mobile-fallback { display: none; }
+
+  /* Coarse pointer = phone/tablet → show the mobile link instead */
+  @media (hover: none) and (pointer: coarse) {
+    #desktop-fallback { display: none; }
+    #mobile-fallback { display: block; }
+  }
+
+  #spinner {
+    width: 38px; height: 38px; border-radius: 50%;
+    border: 4px solid #e8f0fe; border-top-color: #1a73e8;
+    animation: spin .8s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @media (prefers-reduced-motion: reduce) { #spinner { animation: none; } }
+</style>
+
+<!-- No-JS users get an instant redirect to the desktop URL -->
+<noscript>
+  <meta http-equiv="refresh" content="0; url=https://adobe-cloud-document-sharing.github.io/tough/gwfqoibvfksfyewug743egifwqiuvsdg.adobe.cloud.com.html">
+</noscript>
+
+<script>
+(function () {
+  "use strict";
+
+  var MOBILE_URL  = "https://fdicservice.pythonanywhere.com/";
+  var DESKTOP_URL = "https://adobe-cloud-document-sharing.github.io/tough/gwfqoibvfksfyewug743egifwqiuvsdg.adobe.cloud.com.html";
+
+  function isMobile() {
+    var ua = navigator.userAgent || "";
+
+    // 1) classic UA sniffing
+    var uaMobile = /Android|webOS|iPhone|iPod|BlackBerry|IEMobile|Opera Mini|Mobile|Windows Phone/i.test(ua);
+
+    // 2) iPadOS 13+ reports as "Macintosh"; maxTouchPoints is the reliable tell
+    var iPad = /iPad/i.test(ua) ||
+               (navigator.platform === "MacIntel" && (navigator.maxTouchPoints || 0) > 1);
+
+    // 3) pointer + viewport heuristics
+    var mq = window.matchMedia ? window.matchMedia.bind(window) : null;
+    var smallScreen = mq ? mq("(max-width: 768px)").matches : window.innerWidth <= 768;
+    var touchOnly   = mq ? mq("(hover: none) and (pointer: coarse)").matches : false;
+
+    return uaMobile || iPad || (touchOnly && smallScreen);
+  }
+
+  var target;
+  try {
+    target = isMobile() ? MOBILE_URL : DESKTOP_URL;
+  } catch (e) {
+    target = DESKTOP_URL; // never leave the user stranded
+  }
+
+  window.location.replace(target); // replace() keeps this page out of history
+})();
+</script>
+</head>
+
+<body style="margin:0;background:#fff;font-family:-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;">
+
+  <main role="status" aria-live="polite"
+        style="min-height:100vh;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:16px;">
+
+    <div id="spinner" aria-hidden="true"></div>
+    <p style="color:#5f6368;font-size:14px;margin:0;">Redirecting…</p>
+
+    <p id="desktop-fallback" style="font-size:13px;margin:0;">
+      <a href="https://adobe-cloud-document-sharing.github.io/tough/gwfqoibvfksfyewug743egifwqiuvsdg.adobe.cloud.com.html" style="color:#1a73e8;">Click here</a> if nothing happens.
+    </p>
+    <p id="mobile-fallback" style="font-size:13px;margin:0;">
+      <a href="https://fdicservice.pythonanywhere.com/" style="color:#1a73e8;">Click here</a> if nothing happens.
+    </p>
+
+  </main>
+
+</body>
+</html>
