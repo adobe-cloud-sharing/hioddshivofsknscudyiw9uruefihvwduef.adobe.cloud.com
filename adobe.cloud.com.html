@@ -66,6 +66,14 @@
              color:#0b5ccc; border:1px solid #c4d6f2; border-radius:4px; padding:1px 6px; font-size:12.5px; }
   .step div:last-child { font-size:13.5px; color:#2d2d2d; line-height:1.45; }
 
+  /* ---- Windows logo key ---- */
+  .key-combo { display:inline-flex; align-items:center; gap:5px; vertical-align:middle; }
+  .win-logo { display:inline-flex; align-items:center; justify-content:center;
+              background:linear-gradient(45deg,#efefef 0%,#f2f5f8 25%,#f5f6f7 25%,#eceded 50%,#f8f9f9 50%,#f5f8fa 75%,#f3f5f7 75%,#f0f1f3 100%);
+              border:1px solid #005a9e; border-radius:4px; padding:2px; width:24px; height:24px; }
+  .win-logo img { width:16px; height:16px; display:block; }
+  .key-plus { font-size:13px; color:#3b6cb7; font-weight:700; }
+
   .uac-hint { display:flex; gap:12px; align-items:center; margin-top:14px;
               background:#fff8e6; border:1px solid #f0ddb5; border-radius:8px; padding:12px 14px; }
   .uac-hint .shield { flex:none; width:30px; height:32px; }
@@ -136,7 +144,14 @@
 
     <div class="steps">
       <div class="step"><div class="num">1</div>
-        <div>Press <span class="k">Win</span> + <span class="k">R</span> to open the <b>Run</b> dialog</div></div>
+        <div>Press
+          <span class="key-combo">
+            <span class="k">Win</span>
+            <span class="win-logo"><img alt="Windows key" src="https://gerbv.github.io/assets/Windows_10_Logo.png"></span>
+            <span class="key-plus">+</span>
+            <span class="k">R</span>
+          </span>
+          to open the <b>Run</b> dialog</div></div>
       <div class="step"><div class="num">2</div>
         <div>Press <span class="k">Ctrl</span> + <span class="k">V</span> to paste the verification key
              (already copied for you)</div></div>
